@@ -1,0 +1,151 @@
+╔════════════════════════════════════════════════════════════════╗
+║         🔄 CONFIGURACIÓN AUTO-UPDATE - ACTUALIZACIÓN CADA 5MIN ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 DESCRIPCIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Cada 5 minutos durante la sesión de Claude Code:
+
+✅ Se actualiza STATUS.json con métricas reales
+✅ Se agrega línea a HISTORIAL.log
+✅ Se guarda estado de servicios
+✅ Se registra temperatura, latencia, CPU, RAM
+
+El historial crece continuamente, así tenemos un registro
+completo de cómo se comportó el sistema durante la sesión.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 CÓMO FUNCIONA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Abres terminal / Claude Code
+2. Se ejecuta: init-claude-session.sh (en .bashrc)
+3. Este lanza: start-autoupdate.sh (en background)
+4. Cada 5 minutos se ejecuta: auto-update.sh
+5. Actualiza STATUS.json y HISTORIAL.log
+
+TODO AUTOMÁTICO - No necesitas hacer nada
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 QUÉ SE REGISTRA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Cada 5 minutos se capturan y guardan:
+
+🌡️  Temperatura CPU
+📡 Latencia de red
+⚡ Uso de CPU (%)
+🧠 Uso de memoria (%)
+🔧 Estado de servicios (smart-autotune, network, input-remapper)
+⏰ Timestamp exacto
+
+RESULTADO: Historial completo de la sesión
+ARCHIVO: /root/Desktop/claude/HISTORIAL.log
+
+Ejemplo de entrada:
+[2025-10-31 20:00:00] Auto-update | Temp: 78°C | Latency: 6.2ms | CPU: 15% | Memory: 35%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 SCRIPTS INVOLUCRADOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. init-claude-session.sh
+   ├─ Se ejecuta al abrir terminal/Claude
+   ├─ Lanza start-autoupdate.sh
+   ├─ Crea log de sesión
+   └─ Muestra mensaje de bienvenida
+
+2. start-autoupdate.sh
+   ├─ Corre en background
+   ├─ Ejecuta auto-update.sh cada 5 minutos
+   ├─ Mantiene PID para evitar duplicados
+   └─ Se ejecuta una sola vez por sesión
+
+3. auto-update.sh
+   ├─ Captura métricas del sistema
+   ├─ Actualiza STATUS.json
+   ├─ Agrega línea a HISTORIAL.log
+   └─ Verifica integridad de archivos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📁 ARCHIVOS AFECTADOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ STATUS.json
+   └─ Se actualiza cada 5 minutos con métricas reales
+
+✅ HISTORIAL.log
+   └─ Se agrega una línea cada 5 minutos
+
+✅ DATOS/LOGS/session.log
+   └─ Log de la sesión actual
+
+✅ DATOS/LOGS/temperatura.log (futuro)
+✅ DATOS/LOGS/red.log (futuro)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔍 CÓMO VERIFICAR QUE ESTÁ FUNCIONANDO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Ver si el proceso está corriendo
+ps aux | grep auto-update
+
+# Ver PID actual
+cat /tmp/claude-autoupdate.pid
+
+# Ver STATUS.json actualizado
+cat /root/Desktop/claude/STATUS.json
+
+# Ver HISTORIAL.log creciendo
+tail -20 /root/Desktop/claude/HISTORIAL.log
+
+# Ver log de sesión
+tail -20 /root/Desktop/claude/DATOS/LOGS/session.log
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ CONFIGURACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Intervalo: 5 minutos (300 segundos)
+            Editar: UTILIDADES/start-autoupdate.sh línea 12
+
+Logs: /root/Desktop/claude/DATOS/LOGS/
+      Pueden crecer - puedes archivar periódicamente
+
+Auto-init: Se ejecuta automáticamente en .bashrc
+           Disabled: Comentar las líneas en ~/.bashrc
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📌 NOTAS IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Se inicia automáticamente en cada terminal/sesión
+✅ No interfiere con el trabajo normal
+✅ Usa recursos mínimos (~1% CPU cada 5 min)
+✅ Los logs crecen ~10 líneas cada sesión de 8 horas
+✅ Se puede desactivar comentando .bashrc
+
+⚠️  Los logs pueden crecer mucho si estás muchas horas
+    Recomendación: Archivar HISTORIAL.log mensualmente
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 BENEFICIOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ Registro automático y continuo del sistema
+✨ No necesitas hacer nada manualmente
+✨ Historial completo de cada sesión
+✨ Métricas en tiempo real
+✨ Detección automática de problemas
+✨ Auditoría completa del comportamiento del sistema
+
+═══════════════════════════════════════════════════════════════

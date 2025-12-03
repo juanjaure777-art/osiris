@@ -1,0 +1,282 @@
+{
+  "structure_framework": {
+    "version": "1.0",
+    "date_established": "2025-11-12",
+    "organization": "OSIRIS v2.0",
+    "description": "Standardized directory structure and file placement rules for OSIRIS",
+    "philosophy": "Logical separation of concerns with consistent placement patterns"
+  },
+
+  "root_level": {
+    "path": "/home/juan/Escritorio/osiris/",
+    "purpose": "System root - only critical organizational files",
+    "allowed_files": [
+      ".gitignore",
+      "README.md",
+      "RULES",
+      "INIT-ORCHESTRATOR.sh"
+    ],
+    "restricted": true,
+    "description": "Only system-critical files that guide overall OSIRIS operation"
+  },
+
+  "directory_structure": {
+    "proyectos": {
+      "path": "/proyectos/",
+      "purpose": "All active development projects",
+      "contains": [
+        "CODE/",
+        "guadis/"
+      ],
+      "rules": {
+        "max_projects": 10,
+        "each_project_must_have": ["README.md", ".git"],
+        "naming_convention": "lowercase, no underscores, descriptive names"
+      },
+      "examples": {
+        "structure": "proyectos/CODE/, proyectos/guadis/",
+        "correct": "proyectos/my-project/",
+        "incorrect": "proyectos/my_project/, projects/my_project/"
+      }
+    },
+
+    "core": {
+      "path": "/core/",
+      "purpose": "System infrastructure, automation, and metadata",
+      "subdirectories": {
+        "agentes": {
+          "path": "/core/agentes/",
+          "purpose": "Specialized agent implementations (not projects)",
+          "examples": ["james-web/"]
+        },
+        "scripts": {
+          "path": "/core/scripts/",
+          "purpose": "All executable scripts organized by function",
+          "subdirectories": {
+            "core": "Core system scripts (BRAIN.sh, AUDIT, etc.)",
+            "utils": "Utility scripts and helpers",
+            "tools": "Tool-specific scripts"
+          }
+        },
+        "config": {
+          "path": "/core/config/",
+          "purpose": "Configuration files (JSON, YAML, etc.)",
+          "examples": [
+            "AUDIT_STANDARDS.json",
+            "STRUCTURE_PREFERENCES.json"
+          ],
+          "rules": {
+            "machine_readable": true,
+            "must_document": "Include description field for every config",
+            "versioning": "Track config versions for auditing"
+          }
+        },
+        "PROJECT_MEMORY": {
+          "path": "/core/PROJECT_MEMORY/",
+          "purpose": "Metadata and documentation for all projects",
+          "format": "Markdown files, one per project",
+          "required_files": 12,
+          "examples": [
+            "CODE.md",
+            "guadis.md",
+            "james-web.md",
+            "context_map.md",
+            "README.md"
+          ]
+        },
+        "metadata": {
+          "path": "/core/metadata/",
+          "purpose": "System-level metadata and status files",
+          "examples": [
+            "BITACORA.md",
+            "SESSION_CONTEXT.md"
+          ]
+        }
+      }
+    },
+
+    "pc_hardware": {
+      "path": "/pc-hardware/",
+      "purpose": "Hardware optimization and infrastructure tools (NOT projects)",
+      "contains": [
+        "servicios/",
+        "chrome-optimizer/",
+        "system-tuning/",
+        "bluetooth/"
+      ],
+      "rules": {
+        "distinction": "These are TOOLS, not PROJECTS - only optimization utilities",
+        "no_versioning": "Typically don't have independent version control",
+        "shared_infrastructure": "Shared across all projects"
+      }
+    },
+
+    "docs": {
+      "path": "/docs/",
+      "purpose": "All documentation files",
+      "contains": [
+        "Audit reports (AUDIT_*.md, CODE_REVIEW_*.md)",
+        "Architecture documentation (ARCHITECTURE.md, etc.)",
+        "User guides and references",
+        "Integration documentation"
+      ],
+      "rules": {
+        "format": "Markdown (.md) preferred",
+        "naming": "DESCRIPTIVE_NAME_VERSION.md (e.g., AUDIT_REPORT_FINAL.md)",
+        "reports": "Dated audit/review reports go here",
+        "non_generated": "Human-written docs only (generated reports ok)"
+      }
+    },
+
+    "claude": {
+      "path": "/.claude/",
+      "purpose": "Claude Code user-specific configuration",
+      "hidden": true,
+      "contains": [
+        "hooks/",
+        "commands/",
+        "config/"
+      ],
+      "rules": {
+        "not_for_git": "Should not be committed to main repo",
+        "user_local": "Local machine only"
+      }
+    }
+  },
+
+  "file_placement_rules": {
+    "scripts": {
+      "location": "/core/scripts/",
+      "subdirectory_mapping": {
+        "BRAIN.sh": "core/",
+        "CODE_REVIEW_*.sh": "core/",
+        "AUDIT_*.sh": "core/",
+        "INIT_*.sh": "core/",
+        "OSIRIS_*.sh": "core/",
+        "*.sh utilities": "utils/",
+        "project_specific_scripts": "[project_dir]/scripts/"
+      },
+      "naming_convention": "snake_case with .sh extension"
+    },
+
+    "documentation": {
+      "location": "/docs/",
+      "subdirectory_mapping": {
+        "Architecture": "ARCHITECTURE.md, DESIGN.md",
+        "Guides": "GUIDE_*.md, MANUAL_*.md",
+        "Audit Reports": "AUDIT_REPORT_*.md",
+        "Code Review Reports": "CODE_REVIEW_*.md",
+        "Release Notes": "RELEASE_*.md",
+        "API Reference": "API_*.md"
+      },
+      "naming_convention": "DESCRIPTIVE_PURPOSE_CONTEXT.md"
+    },
+
+    "configuration": {
+      "location": "/core/config/",
+      "format": "JSON or YAML",
+      "examples": {
+        "system_settings": "AUDIT_STANDARDS.json, STRUCTURE_PREFERENCES.json",
+        "project_config": "[project_dir]/config.json"
+      },
+      "rules": {
+        "no_hardcoded_secrets": "Use environment variables",
+        "versioning": "Include version field",
+        "documentation": "Include description field"
+      }
+    },
+
+    "metadata": {
+      "location": "/core/PROJECT_MEMORY/ or /core/metadata/",
+      "format": "Markdown (.md) for readability",
+      "examples": {
+        "project_metadata": "/core/PROJECT_MEMORY/[PROJECT_NAME].md",
+        "system_metadata": "/core/metadata/BITACORA.md"
+      }
+    }
+  },
+
+  "anti_patterns": [
+    {
+      "pattern": "Hardcoding absolute paths",
+      "solution": "Use dynamic path calculation: SCRIPT_DIR=\"$(cd \"$(dirname \\\"${BASH_SOURCE[0]}\\\")\" && pwd)\""
+    },
+    {
+      "pattern": "Placing files in root arbitrarily",
+      "solution": "Check this STRUCTURE_PREFERENCES.json for correct location"
+    },
+    {
+      "pattern": "Mixing projects with infrastructure tools",
+      "solution": "Projects in /proyectos/, tools in /pc-hardware/"
+    },
+    {
+      "pattern": "Storing configuration in scripts",
+      "solution": "Extract to /core/config/ as separate JSON/YAML files"
+    },
+    {
+      "pattern": "Documentation scattered across directories",
+      "solution": "Centralize all docs in /docs/"
+    }
+  ],
+
+  "decision_tree": {
+    "creating_new_file": [
+      {
+        "question": "Is it an executable script?",
+        "yes": "Place in /core/scripts/ with appropriate subdirectory"
+      },
+      {
+        "question": "Is it documentation (markdown)?",
+        "yes": "Place in /docs/"
+      },
+      {
+        "question": "Is it configuration (JSON/YAML)?",
+        "yes": "Place in /core/config/"
+      },
+      {
+        "question": "Is it project metadata?",
+        "yes": "Place in /core/PROJECT_MEMORY/ as [PROJECT_NAME].md"
+      },
+      {
+        "question": "Is it a new project?",
+        "yes": "Create directory in /proyectos/[PROJECT_NAME]/"
+      },
+      {
+        "question": "Is it a hardware optimization tool?",
+        "yes": "Place in /pc-hardware/[TOOL_NAME]/"
+      },
+      {
+        "question": "Should it be in git root?",
+        "yes": "Only if it's INIT-ORCHESTRATOR.sh, README.md, RULES, or .gitignore"
+      }
+    ]
+  },
+
+  "migration_guidelines": {
+    "when_moving_files": [
+      "Check if file is already served by existing location",
+      "If duplicate, delete (not move) the redundant copy",
+      "If unique content, move to correct location per STRUCTURE_PREFERENCES",
+      "Update all path references in scripts",
+      "Update git history with commit explaining move"
+    ]
+  },
+
+  "enforcement": {
+    "pre_commit_check": {
+      "enabled": true,
+      "checks": [
+        "No new files in root except approved list",
+        "All .sh files in /core/scripts/ or project subdirs",
+        "All .md documentation in /docs/",
+        "All configuration in /core/config/",
+        "No mixed project/tool content"
+      ]
+    },
+    "auditing": {
+      "frequency": "weekly",
+      "script": "bash /core/scripts/core/AUDIT_COMPLETE.sh",
+      "includes_structure_check": true
+    }
+  }
+}

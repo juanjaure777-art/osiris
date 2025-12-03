@@ -1,0 +1,90 @@
+{
+  "orchestrator_version": "1.0.0",
+  "created_at": "2025-11-09T17:45:28.053441Z",
+  "last_updated": "2025-11-09T21:38:48.985130Z",
+  "active_instances": [
+    {
+      "id": "main_01",
+      "type": "main",
+      "status": "idle",
+      "created_at": "2025-11-09T17:45:28.053704Z",
+      "last_activity": "2025-11-09T17:45:28.053727Z",
+      "current_task": null,
+      "locked_resources": [],
+      "process_pid": null,
+      "context": {
+        "project": "",
+        "file_being_edited": null,
+        "compilation_status": "idle",
+        "last_compilation": null
+      },
+      "capabilities": {
+        "can_compile": true,
+        "can_edit_code": true,
+        "can_commit_to_git": true,
+        "can_run_tests": true
+      },
+      "health": {
+        "response_time_ms": 0,
+        "error_count": 0,
+        "last_error": null,
+        "uptime_seconds": 0
+      }
+    },
+    {
+      "id": "main_28",
+      "type": "main",
+      "status": "idle",
+      "created_at": "2025-11-09T21:38:48.985034Z",
+      "last_activity": "2025-11-09T21:38:48.985068Z",
+      "current_task": null,
+      "locked_resources": [],
+      "process_pid": null,
+      "context": {
+        "project": "",
+        "file_being_edited": null,
+        "compilation_status": "idle",
+        "last_compilation": null
+      },
+      "capabilities": {
+        "can_compile": true,
+        "can_edit_code": true,
+        "can_commit_to_git": true,
+        "can_run_tests": true
+      },
+      "health": {
+        "response_time_ms": 0,
+        "error_count": 0,
+        "last_error": null,
+        "uptime_seconds": 0
+      }
+    }
+  ],
+  "task_queue": [],
+  "resources": {
+    "file_locks": {},
+    "exclusive_access": [],
+    "shared_resources": []
+  },
+  "conflicts_log": [],
+  "configuration": {
+    "max_concurrent_instances": 5,
+    "max_concurrent_compilations": 1,
+    "resource_lock_timeout_seconds": 3600,
+    "task_timeout_seconds": 7200,
+    "health_check_interval_seconds": 30,
+    "cleanup_inactive_after_seconds": 1800,
+    "enable_auto_recovery": true,
+    "enable_conflict_detection": true,
+    "enable_task_queue": true,
+    "log_all_conflicts": true
+  },
+  "monitoring": {
+    "total_instances_ever": 4,
+    "total_tasks_completed": 0,
+    "total_conflicts": 0,
+    "avg_task_duration_seconds": 0.0,
+    "system_uptime_hours": 0.0,
+    "last_maintenance": null
+  }
+}

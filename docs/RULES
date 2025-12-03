@@ -1,0 +1,104 @@
+# 📋 RULES - Directrices para Claude Code en OSIRIS
+
+**Última actualización:** 2025-11-19
+
+---
+
+## 🎯 Reglas Principales
+
+### 1. Orden y Limpieza ✨
+
+**DESPUÉS DE CADA ACCIÓN, SIN EXCEPCIÓN:**
+
+- ✅ `git status --short` - Verificar cambios pendientes
+- ✅ `git add -A` - Agregar todos los cambios
+- ✅ `git commit -m "..."` - Commitear con mensaje descriptivo
+- ✅ `git log --oneline -3` - Mostrar últimos 3 commits
+- ✅ Verificar que no hay archivos sueltos en raíz
+
+**Antes de terminar la sesión:**
+- ✅ Todo debe estar commiteado en Git
+- ✅ No debe haber archivos "untracked"
+- ✅ La estructura de carpetas debe ser válida
+
+### 2. Estructura de OSIRIS
+
+```
+OSIRIS/
+├── .git/
+├── .gitignore
+├── README.md
+├── core/                (OSIRIS system)
+├── docs/                (Documentation)
+├── pc-hardware/         (Hardware tools)
+├── proyectos/           (All projects)
+├── sistema/             (System state: BITACORA.md, SESSION_CONTEXT.md)
+└── .backups/            (Incremental backups)
+```
+
+**PERMITIDO:**
+- `.git/`, `.gitignore`, `README.md`
+- Carpetas: `core/`, `docs/`, `pc-hardware/`, `proyectos/`, `sistema/`, `.backups/`
+
+**NO PERMITIDO:**
+- Archivos sueltos (excepto los 3 permitidos)
+- Carpetas nuevas en raíz (todo va en `proyectos/`)
+- Archivos temporales o de caché
+
+### 3. Sistema de Autoguardado
+
+**BITACORA global:**
+- Ubicación: `/home/juani/Desktop/OSIRIS/sistema/BITACORA.md`
+- Se actualiza automáticamente
+- Se respalda cada minuto (cron)
+
+**SESSION_CONTEXT global:**
+- Ubicación: `/home/juani/Desktop/OSIRIS/sistema/SESSION_CONTEXT.md`
+- Memoria persistente entre sesiones
+
+### 4. Git Workflow
+
+**Commits deben:**
+- Ser descriptivos y en presente
+- Usar formato: `verb: description`
+- Ejemplos: `feat: Add new feature`, `fix: Resolve bug`, `docs: Update documentation`
+
+**Nunca:**
+- Hacer `git push --force`
+- Commits sin mensaje
+- Cambios sin contexto
+
+### 5. Uso de Tools
+
+**Preferir herramientas especializadas:**
+- `Read` para leer archivos (NO `cat`)
+- `Edit` para editar (NO `sed`)
+- `Write` para crear archivos (NO `echo >`)
+- `Bash` solo para operaciones del sistema
+- `Glob` para búsquedas de archivos
+- `Grep` para búsquedas de contenido
+
+---
+
+## ⚠️ Checklist de Salida (Antes de Terminar Sesión)
+
+- [ ] Todos los cambios están commiteados
+- [ ] No hay archivos "untracked"
+- [ ] `git status` muestra "nothing to commit"
+- [ ] BITACORA.md está actualizado
+- [ ] Estructura de carpetas es válida
+- [ ] Últimos 3 commits son legibles
+
+---
+
+## 📌 Recordatorios
+
+- **Orden:** Es prioritario
+- **Limpieza:** Después de CADA acción
+- **Git:** Es el source of truth
+- **BITACORA:** Se auto-sincroniza, pero verifica que esté actualizada
+
+---
+
+**Si algo no está claro, pregunta ANTES de hacer cambios.**
+

@@ -1,0 +1,267 @@
+{
+  "audit_framework": {
+    "version": "1.0",
+    "date_created": "2025-11-12",
+    "organization": "OSIRIS v2.0",
+    "description": "Standardized audit and code review framework preferences"
+  },
+
+  "audit_types": {
+    "full": {
+      "name": "Complete System Audit",
+      "description": "70+ tests covering all components",
+      "command": "bash core/scripts/core/AUDIT_COMPLETE.sh",
+      "frequency": "weekly",
+      "includes": [
+        "directory_structure",
+        "project_memory",
+        "scripts_validity",
+        "configuration_files",
+        "path_references",
+        "git_integrity",
+        "project_files",
+        "permissions",
+        "documentation",
+        "integrations",
+        "architecture_compliance"
+      ]
+    },
+    "code_review": {
+      "name": "Exhaustive Code Review",
+      "description": "Line-by-line bug hunting and vulnerability detection",
+      "command": "bash core/scripts/core/CODE_REVIEW_EXHAUSTIVE.sh",
+      "frequency": "before_release",
+      "includes": [
+        "bash_security",
+        "python_security",
+        "antipatterns",
+        "dependencies",
+        "maintainability",
+        "error_handling",
+        "edge_cases"
+      ]
+    },
+    "quick": {
+      "name": "Quick Validation",
+      "description": "Fast syntax and structure checks",
+      "command": "bash -n core/scripts/core/*.sh && python3 -m py_compile core/scripts/core/*.py",
+      "frequency": "per_commit"
+    }
+  },
+
+  "severity_levels": {
+    "critical": {
+      "level": 1,
+      "color": "red",
+      "symbol": "🔴",
+      "action": "Fix immediately",
+      "examples": ["eval() without sanitization", "hardcoded secrets", "command injection"]
+    },
+    "high": {
+      "level": 2,
+      "color": "orange",
+      "symbol": "🔶",
+      "action": "Fix before next release",
+      "examples": ["source without validation", "improper variable handling"]
+    },
+    "medium": {
+      "level": 3,
+      "color": "yellow",
+      "symbol": "🟡",
+      "action": "Fix in near future",
+      "examples": ["insufficient error handling", "missing validation"]
+    },
+    "low": {
+      "level": 4,
+      "color": "blue",
+      "symbol": "🔵",
+      "action": "Optional improvements",
+      "examples": ["code style", "documentation quality"]
+    },
+    "warning": {
+      "level": 5,
+      "color": "green",
+      "symbol": "⚪",
+      "action": "Recommendations",
+      "examples": ["best practices", "optimization suggestions"]
+    }
+  },
+
+  "bash_security_checks": {
+    "eval_injection": {
+      "enabled": true,
+      "pattern": "eval\\|eval \"",
+      "severity": "critical",
+      "description": "eval() can execute arbitrary code"
+    },
+    "source_validation": {
+      "enabled": true,
+      "pattern": "^\\s*\\.\\s|^\\s*source\\s",
+      "severity": "high",
+      "description": "source/. should validate file existence"
+    },
+    "unquoted_variables": {
+      "enabled": true,
+      "pattern": "\\$[a-zA-Z_][a-zA-Z0-9_]*[^\"']",
+      "severity": "high",
+      "description": "Variables should be quoted"
+    },
+    "hardcoded_secrets": {
+      "enabled": true,
+      "patterns": ["password", "secret", "token", "api.key", "apikey"],
+      "severity": "critical",
+      "description": "No hardcoded secrets allowed"
+    },
+    "pipefail": {
+      "enabled": true,
+      "pattern": "set -o pipefail",
+      "severity": "medium",
+      "description": "Scripts with pipes should use pipefail"
+    },
+    "error_handling": {
+      "enabled": true,
+      "patterns": ["|| exit", "|| return", "&& {", "if ["],
+      "severity": "medium",
+      "description": "Insufficient error checking"
+    }
+  },
+
+  "python_security_checks": {
+    "eval_exec": {
+      "enabled": true,
+      "patterns": ["eval\\(", "exec\\("],
+      "severity": "critical",
+      "description": "eval/exec can execute arbitrary code"
+    },
+    "sql_injection": {
+      "enabled": true,
+      "pattern": "execute.*\\+",
+      "severity": "critical",
+      "description": "Use parameterized queries"
+    },
+    "hardcoded_secrets": {
+      "enabled": true,
+      "patterns": ["password\\s*=", "secret\\s*=", "token\\s*=", "api_key\\s*="],
+      "severity": "critical",
+      "description": "No hardcoded credentials"
+    },
+    "exception_handling": {
+      "enabled": true,
+      "pattern": "except:",
+      "severity": "high",
+      "description": "Catch specific exceptions, not all"
+    },
+    "pickle_security": {
+      "enabled": true,
+      "patterns": ["pickle.load", "pickle.loads"],
+      "severity": "critical",
+      "description": "pickle with untrusted data = RCE risk"
+    }
+  },
+
+  "antipatterns": {
+    "magic_numbers": {
+      "enabled": true,
+      "severity": "warning",
+      "description": "Use named constants instead"
+    },
+    "hardcoded_paths": {
+      "enabled": true,
+      "severity": "warning",
+      "description": "Use environment variables for paths"
+    },
+    "infinite_loops": {
+      "enabled": true,
+      "severity": "medium",
+      "description": "while true needs clear exit condition"
+    },
+    "race_conditions": {
+      "enabled": true,
+      "severity": "medium",
+      "description": "time-of-check to time-of-use issues"
+    },
+    "global_variables": {
+      "enabled": true,
+      "max_count": 20,
+      "severity": "warning",
+      "description": "Limit global variables, use local where possible"
+    },
+    "undocumented_functions": {
+      "enabled": true,
+      "severity": "warning",
+      "description": "All functions should have comments"
+    }
+  },
+
+  "output_format": {
+    "style": "markdown",
+    "include_severity": true,
+    "include_line_numbers": true,
+    "include_code_context": true,
+    "include_recommendations": true,
+    "color_output": true,
+    "sections": [
+      "summary",
+      "critical_issues",
+      "high_risk_issues",
+      "medium_severity",
+      "warnings",
+      "recommendations",
+      "conclusion"
+    ]
+  },
+
+  "report_storage": {
+    "location": "/tmp",
+    "format": "txt_and_md",
+    "retain_days": 7,
+    "backup_location": "/home/juan/Escritorio/osiris/backups/audit_reports"
+  },
+
+  "acceptance_criteria": {
+    "production_ready": {
+      "critical_issues": 0,
+      "high_risk_issues": 0,
+      "audit_pass_rate": "100%"
+    },
+    "staging_ready": {
+      "critical_issues": 0,
+      "high_risk_issues": "≤5",
+      "audit_pass_rate": "≥95%"
+    },
+    "development": {
+      "critical_issues": "≤10",
+      "high_risk_issues": "≤20",
+      "audit_pass_rate": "≥85%"
+    }
+  },
+
+  "automation": {
+    "pre_commit_check": {
+      "enabled": true,
+      "type": "quick"
+    },
+    "pre_push_check": {
+      "enabled": true,
+      "type": "full"
+    },
+    "scheduled_audit": {
+      "enabled": true,
+      "frequency": "weekly",
+      "day": "monday",
+      "time": "09:00",
+      "type": "code_review"
+    }
+  },
+
+  "preferences": {
+    "verbosity": "detailed",
+    "show_passing_tests": false,
+    "show_warnings": true,
+    "fail_on_critical": true,
+    "fail_on_high": false,
+    "generate_metrics": true,
+    "generate_trends": true,
+    "notify_on_completion": true
+  }
+}
